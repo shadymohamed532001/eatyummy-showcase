@@ -2,14 +2,17 @@
 
 # EatYummy | يامي إيتس
 
-**Food delivery for Egypt: one order moving through three connected apps.**
+**A complete food delivery platform for Egypt: mobile apps, a restaurant platform, an admin dashboard and a CRM.**
 
-Customer, restaurant and driver apps built with Flutter. The customer app is published as **YummyEats**.
+The customer app is published as **YummyEats**.
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-34A853?logo=android&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
 ![Google Maps](https://img.shields.io/badge/Google_Maps-4285F4?logo=googlemaps&logoColor=white)
 ![Downloads](https://img.shields.io/badge/Google_Play-10K%2B_downloads-5A2AA8)
 
@@ -19,6 +22,19 @@ Customer, restaurant and driver apps built with Flutter. The customer app is pub
 
 <img src="images/cover.png" alt="YummyEats: customer, restaurant and driver apps" />
 
+## The platform
+
+<img src="images/platform.png" alt="Customer, restaurant and driver apps, Yummy Partner, admin dashboard and CRM connected to one backend" />
+
+| System | Used by | Type |
+| --- | --- | --- |
+| **YummyEats** | Customers | Mobile app |
+| **EatYummy Driver** | Delivery drivers | Mobile app |
+| **EatYummy Restaurant** | Partner restaurants | Mobile app |
+| **Yummy Partner** | Restaurant owners, managers and cashiers | Web platform |
+| **Admin dashboard** | The operations, finance and support teams | Web dashboard |
+| **CRM** | The marketing and customer care teams | Web dashboard |
+
 ## Get the apps
 
 | App | For | Download |
@@ -26,12 +42,13 @@ Customer, restaurant and driver apps built with Flutter. The customer app is pub
 | **YummyEats** | Customers | [Google Play](https://play.google.com/store/apps/details?id=com.eatyummy.userapp) · [App Store](https://apps.apple.com/eg/app/yummyeats-eg/id6754251566) |
 | **EatYummy Driver** | Delivery drivers | [Google Play](https://play.google.com/store/apps/details?id=com.eatyummy.driver) · [App Store](https://apps.apple.com/eg/app/eatyummy-driver/id6757953514) |
 | **EatYummy Restaurant** | Partner restaurants | [Google Play](https://play.google.com/store/apps/details?id=com.eatyummy.admin_restaurant) |
+| **Yummy Partner** | Restaurants, on the web | [About the platform](https://eatyummy.co/en/restaurants.html) |
 
 ## The problem
 
 A food order involves three people who never meet. The customer wants to know where the meal is, the restaurant needs a clear list of what to prepare, and the driver needs the next stop without a phone call.
 
-EatYummy gives each of them an app made for their part of the job, and keeps all three on the same order from checkout to the door.
+EatYummy gives each of them an app made for their part of the job, and keeps all three on the same order from checkout to the door. Behind them, web dashboards let restaurants run their business and let the company run the marketplace.
 
 ## A look inside
 
@@ -56,7 +73,16 @@ EatYummy gives each of them an app made for their part of the job, and keeps all
 ### Restaurant app
 <img src="images/restaurant.png" alt="Restaurant home, analytics and menu management" />
 
-*The customer app images are based on the published store artwork. The driver and restaurant images are illustrations with demo data.*
+### Yummy Partner
+<img src="images/yummy-partner.png" alt="Yummy Partner live order board with new, preparing, ready and on the way columns" />
+
+### Admin dashboard
+<img src="images/admin-dashboard.png" alt="Admin dashboard with live driver map and latest orders" />
+
+### CRM
+<img src="images/crm.png" alt="CRM with customer groups and campaign results" />
+
+*The customer app images are based on the published store artwork. All other images are illustrations with demo data, not screenshots of the internal systems.*
 
 ## Features
 
@@ -70,18 +96,21 @@ EatYummy gives each of them an app made for their part of the job, and keeps all
 | **Yummy Bites** | Sandwiches and croissants from the platform's own kitchen, in selected areas |
 | **Driver app** | Assigned orders, map, delivery stages, pickup photo, trip history and earnings |
 | **Restaurant app** | Incoming orders, opening status, menu, offers and sales analytics |
+| **Yummy Partner** | Online store, live order board, point of sale, QR table orders, kitchen display, delivery and reports |
+| **Admin dashboard** | Restaurants, orders, drivers, delivery zones, offers, reels, accounts, support and team permissions |
+| **CRM** | Customer groups, campaigns, loyalty, referrals and results |
 | **Notifications** | Order updates and offers |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    C[Customer app<br/>Android, iOS] -->|places order| API[Backend API]
-    API -->|new order| R[Restaurant app<br/>Android]
-    R -->|accepted and ready| API
-    API -->|assigns delivery| D[Driver app<br/>Android, iOS]
-    D -->|location and status| API
-    API -->|tracking and notifications| C
+    C[Customer app] <-->|orders and tracking| API[Backend API<br/>Laravel]
+    R[Restaurant app] <-->|new orders and status| API
+    D[Driver app] <-->|deliveries and location| API
+    API <--> P[Yummy Partner<br/>Next.js]
+    API <--> A[Admin dashboard<br/>Next.js]
+    API <--> M[CRM<br/>Next.js]
 ```
 
 ## Engineering highlights
@@ -91,17 +120,24 @@ flowchart LR
 - **Live location on the map.** The driver's position reaches the customer while the order is on the way.
 - **Proof at pickup.** The driver takes a photo of the order before leaving the restaurant.
 - **Content that sells.** Reels link every video to dishes the customer can order from the same screen.
+- **Two sides of the same data.** What changes in a dashboard, such as a menu item, an offer or a delivery zone, reaches the apps that use it.
 - **Arabic first.** The interface is designed right to left, in everyday Egyptian Arabic.
 
 ## My role
 
 I develop and maintain the **driver app** and the **restaurant app**, and I contribute to the **customer app**, payment integration and the backend.
 
-**Tech:** Flutter, Dart, REST APIs, Google Maps, push notifications
+The web systems are built by the wider team. My contributions there include:
+
+- **Admin dashboard:** review video moderation, separate delivery and pickup controls, order reports by city and zone with Excel export, and searchable offer pickers
+- **CRM:** restaurant recommendations for each customer
+- **Yummy Partner:** partner sign-up with map location, restaurant social links, and the iOS and Android app setup
+
+**Tech:** Flutter, Dart, Next.js, TypeScript, Laravel, REST APIs, Google Maps, push notifications
 
 ## بالعربي
 
-يامي إيتس منصة توصيل أكل في مصر، مبنية على 3 تطبيقات مربوطين ببعض: تطبيق العميل، وتطبيق المطعم، وتطبيق السواق. الطلب بيتحرك بينهم من أول السلة لحد باب البيت، ومعاه ريلز للأكل، ومساعد ذكي، ونقاط ومكافآت. الكود خاص، والصفحة دي لعرض المشروع ودوري فيه.
+يامي إيتس منصة توصيل أكل كاملة في مصر: تطبيق للعميل، وتطبيق للمطعم، وتطبيق للسواق، ومعاهم Yummy Partner لإدارة المطاعم، ولوحة أدمن لإدارة المنصة، وCRM للعملاء والحملات. الطلب بيتحرك بينهم من أول السلة لحد باب البيت. الكود خاص، والصفحة دي لعرض المشروع ودوري فيه.
 
 ## Contact
 
